@@ -1,0 +1,41 @@
+name: FPVCamera
+options:
+  bundleIdPrefix: com.fpv.cycling
+  deploymentTarget:
+    iOS: "15.0"
+  xcodeVersion: "14.3"
+  generateEmptyDirectories: true
+
+targets:
+  FPVCamera:
+    type: application
+    platform: iOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: FPVCamera
+    info:
+      path: FPVCamera/Info.plist
+      properties:
+        CFBundleDisplayName: "FPV OSD"
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        UILaunchStoryboardName: ""
+        UIRequiresFullScreen: true
+        UIStatusBarHidden: true
+        UIViewControllerBasedStatusBarAppearance: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: "Камера необходима для вывода FPV-превью и записи видео поездок."
+        NSMicrophoneUsageDescription: "Микрофон необходим для записи звука во время съемки видео."
+        NSLocationWhenInUseUsageDescription: "Геолокация используется для точного расчета текущей скорости по GPS."
+        NSMotionUsageDescription: "Датчики движения используются для работы искусственного горизонта OSD и барометра."
+        NSPhotoLibraryUsageDescription: "Доступ к фотопленке необходим для сохранения записанных FPV-видео."
+    settings:
+      base:
+        PRODUCT_NAME: "FPVCamera"
+        PRODUCT_BUNDLE_IDENTIFIER: "com.fpv.cycling.camera"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGNING_ALLOWED: "NO"
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGN_IDENTITY: ""
