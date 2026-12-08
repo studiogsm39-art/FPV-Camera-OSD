@@ -5,9 +5,13 @@ on:
     branches: [ "main", "master" ]
   workflow_dispatch:
 
+concurrency:
+  group: build-ipa
+  cancel-in-progress: true
+
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: macos-latest
 
     steps:
       - name: Checkout repository
@@ -51,3 +55,4 @@ jobs:
           name: FPVCamera-Unsigned
           path: FPVCamera.ipa
           retention-days: 14
+
