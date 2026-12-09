@@ -8,8 +8,39 @@
     <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
     <key>CFBundleName</key>
     <string>$(PRODUCT_NAME)</string>
+    <key>CFBundleDisplayName</key>
+    <string>FPV OSD</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>UIRequiresFullScreen</key>
+    <true/>
+    <key>UIStatusBarHidden</key>
+    <true/>
+    <key>UIViewControllerBasedStatusBarAppearance</key>
+    <false/>
+    <key>UISupportedInterfaceOrientations</key>
+    <array>
+        <string>UIInterfaceOrientationLandscapeRight</string>
+    </array>
+    
+    <!-- КРИТИЧЕСКИ ВАЖНЫЕ КЛЮЧИ ДОСТУПА -->
+    <key>NSCameraUsageDescription</key>
+    <string>Камера необходима для вывода FPV-превью и записи видео поездок.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Микрофон необходим для записи звука мотора и ветра при съемке FPV-видео.</string>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Геолокация используется для точного вычисления текущей скорости по GPS на спидометре OSD.</string>
+    <key>NSMotionUsageDescription</key>
+    <string>Датчики движения используются для работы авиагоризонта OSD и барометрического альтиметра.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Доступ к галерее необходим для экспорта записанных видеофайлов.</string>
+
     <key>UIApplicationSceneManifest</key>
     <dict>
         <key>UIApplicationSupportsMultipleScenes</key>
