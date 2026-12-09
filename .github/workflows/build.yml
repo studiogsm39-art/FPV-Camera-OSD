@@ -3,9 +3,13 @@ name: Build Unsigned IPA
 on:
   workflow_dispatch:
 
+concurrency:
+  group: build-ipa-v2
+  cancel-in-progress: true
+
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: macos-15-intel
     timeout-minutes: 25
 
     steps:
@@ -50,3 +54,4 @@ jobs:
           name: FPVCamera-Unsigned
           path: FPVCamera.ipa
           retention-days: 14
+
