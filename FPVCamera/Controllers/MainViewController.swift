@@ -7,8 +7,6 @@ final class MainViewController: UIViewController {
     private let telemetryService = TelemetryService()
     private let osdOverlayView = OSDOverlayView()
 
-    private var previewLayer: AVCaptureVideoPreviewLayer?
-
     private let recordButton: UIButton = {
         let button = UIButton(type: .custom)
         button.layer.borderColor = UIColor.white.cgColor
@@ -17,6 +15,18 @@ final class MainViewController: UIViewController {
         button.backgroundColor = UIColor.red.withAlphaComponent(0.8)
         button.translatesAutoresizingMaskIntoConstraints = false
         return button
+    }()
+
+    private let permissionWarningLabel: UILabel = {
+        let label = UILabel()
+        label.text = "НЕТ ДОСТУПА К КАМЕРЕ\nРазрешите доступ в Настройки -> Конфиденциальность -> Камера"
+        label.textColor = .yellow
+        label.textAlignment = .center
+        label.numberOfLines = 0
+        label.font = UIFont.monospacedSystemFont(ofSize: 14, weight: .bold)
+        label.isHidden = true
+        label.translatesAutoresizingMaskIntoConstraints = false
+        return label
     }()
 
     override var prefersStatusBarHidden: Bool {
@@ -35,43 +45,36 @@ final class MainViewController: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = .black
 
-        setupCamera()
         setupUI()
         setupTelemetry()
+        setupCamera()
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        cameraService.startSession()
         telemetryService.startUpdates()
+        cameraService.startSession()
     }
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        cameraService.stopSession()
         telemetryService.stopUpdates()
+        cameraService.stopSession()
     }
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        previewLayer?.frame = view.bounds
+        cameraService.previewLayer.frame = view.bounds
         osdOverlayView.frame = view.bounds
     }
 
-    private func setupCamera() {
-        cameraService.delegate = self
-        cameraService.setupSession { [weak self] success in
-            guard let self = self, success else { return }
-            let layer = self.cameraService.previewLayer
-            self.view.layer.insertSublayer(layer, at: 0)
-            self.previewLayer = layer
-            self.view.setNeedsLayout()
-        }
-    }
-
     private func setupUI() {
+        // Подключаем слой видеокамеры
+        view.layer.addSublayer(cameraService.previewLayer)
+
         view.addSubview(osdOverlayView)
         view.addSubview(recordButton)
+        view.addSubview(permissionWarningLabel)
 
         recordButton.addTarget(self, action: #selector(recordButtonTapped), for: .touchUpInside)
 
@@ -79,8 +82,25 @@ final class MainViewController: UIViewController {
             recordButton.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -20),
             recordButton.centerYAnchor.constraint(equalTo: view.centerYAnchor),
             recordButton.widthAnchor.constraint(equalToConstant: 48),
-            recordButton.heightAnchor.constraint(equalToConstant: 48)
+            recordButton.heightAnchor.constraint(equalToConstant: 48),
+
+            permissionWarningLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            permissionWarningLabel.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            permissionWarningLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 40),
+            permissionWarningLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -40)
         ])
+    }
+
+    private func setupCamera() {
+        cameraService.delegate = self
+        cameraService.checkPermissionsAndSetup { [weak self] success in
+            guard let self = self else { return }
+            if !success {
+                self.permissionWarningLabel.isHidden = false
+            } else {
+                self.permissionWarningLabel.isHidden = true
+            }
+        }
     }
 
     private func setupTelemetry() {
